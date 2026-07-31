@@ -132,7 +132,10 @@ struct VistaPrincipale: View {
             .navigationSplitViewColumnWidth(min: 190, ideal: 215, max: 300)
         } detail: {
             NavigationStack(path: $navigazione.percorso) {
-                VistaLibreria(sezione: sezione ?? .tutti, ricerca: ricerca)
+                // La ricerca sta qui e non sulla finestra intera: attaccata
+                // fuori, il campo restava in barra anche mentre leggevi un
+                // capitolo, dove cercare fra i manga non vuol dire niente.
+                VistaLibreria(sezione: sezione ?? .tutti)
                     .navigationDestination(for: Destinazione.self) { destinazione in
                         switch destinazione {
                         case .manga(let id):
@@ -149,7 +152,6 @@ struct VistaPrincipale: View {
             }
         }
         .environment(navigazione)
-        .searchable(text: $ricerca, prompt: "Cerca fra i manga")
         // Cambiando sezione si torna alla griglia: restare dentro un capitolo
         // mentre a sinistra si sceglie altro non avrebbe senso.
         .onChange(of: sezione) { navigazione.allaLibreria() }
@@ -181,7 +183,7 @@ struct VistaLibreria: View {
     @AppStorage("ordineLibreria") private var ordineScelto = OrdineLibreria.nome.rawValue
 
     let sezione: Sezione
-    let ricerca: String
+    @State private var ricerca = ""
 
     private var ordine: OrdineLibreria {
         OrdineLibreria(rawValue: ordineScelto) ?? .nome
@@ -247,6 +249,7 @@ struct VistaLibreria: View {
             }
             .padding(26)
         }
+        .searchable(text: $ricerca, prompt: "Cerca fra i manga")
         .navigationTitle(sezione.titolo)
         .navigationSubtitle(sottotitolo)
         .overlay { if elenco.isEmpty { vuota } }

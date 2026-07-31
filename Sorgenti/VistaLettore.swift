@@ -116,7 +116,9 @@ struct VistaLettore: View {
         }
         .onKeyPress(.home) { vaiA(0); return .handled }
         .onKeyPress(.end) { vaiA(totale - 1); return .handled }
-        .onKeyPress(.escape) { chiudi(); return .handled }
+        // Esc non passa da onKeyPress: AppKit lo tratta come «annulla» e lo
+        // consuma prima. onExitCommand è il gancio giusto.
+        .onExitCommand { chiudi() }
         // Ingrandimento da tastiera, con o senza comando: sul più il tasto
         // manda un uguale se non si preme il maiuscolo, e chi legge non ha
         // voglia di indovinare quale dei due volevi.
