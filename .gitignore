@@ -1,0 +1,7 @@
+# Costruzione
+dist/
+AppIcon.iconset/
+AppIcon.icns
+
+# macOS
+.DS_Store

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Vault Reader</string>
+	<key>CFBundleDisplayName</key>
+	<string>Vault Reader</string>
+	<key>CFBundleIdentifier</key>
+	<string>it.lorenzopecorale.vaultreader</string>
+	<key>CFBundleExecutable</key>
+	<string>VaultReader</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>26.0</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.books</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Per trovare i manga che Vault scarica nella cartella Download.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Per leggere i manga se tieni la libreria in Documenti.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Per leggere i manga se tieni la libreria sulla Scrivania.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Per leggere i manga se tieni la libreria su un disco esterno.</string>
+	<key>NSSupportsAutomaticTermination</key>
+	<true/>
+	<key>NSSupportsSuddenTermination</key>
+	<true/>
+</dict>
+</plist>
